@@ -1,36 +1,86 @@
-import React, { useState } from 'react';
-import { Mail, Phone, Github, Linkedin, Code, Database, Brain, Send, FileText } from 'lucide-react';
-import prof_image from './Portfolio_Pics.jpg'
+import { useState } from 'react';
+import { Mail, Phone, Github, Linkedin, Code, Database, Brain, Cloud, Layout, Wrench, FileText, Briefcase, Copy } from 'lucide-react';
+import profilePhoto from './assets/ajinkya-muley.jpeg';
+import resumeUrl from './assets/Resume_Ajinkya_Muley.pdf';
+
+const contactEmail = 'avm121104@gmail.com';
+
+const experiences = [
+  {
+    company: 'Bluestacks (now.gg)',
+    role: 'MTS – Development',
+    period: 'July 2026 – Present',
+    location: 'Remote',
+    highlights: [
+      'Migrated and modernized 10+ production APIs from Python to Rust, supporting 10M+ daily user requests.',
+      'Reduced average API latency by approximately 50% through backend migration and database optimizations.',
+      'Reviewed and refined Claude Code-assisted development through validation checks and code review gates.',
+      'Reduced memory usage, CPU time, and RPC calls, and adopted jemalloc to minimize memory fragmentation.',
+      'Optimized GCP infrastructure and APIs, saving an estimated INR 1+ lakh annually.',
+      'Collaborated with QA and DevOps on deployments, parity checks, and Postman testing, and participated in Agile sprints and PR reviews.'
+    ],
+    technologies: ['Rust', 'Python', 'GCP', 'jemalloc', 'Claude Code', 'Postman', 'Jira']
+  },
+  {
+    company: 'Bluestacks (now.gg)',
+    role: 'Engineering Intern',
+    period: 'June 2025 – June 2026',
+    location: 'Remote',
+    highlights: [
+      'Worked with Flask, webapp2, Rust, and GCP tools on backend services.',
+      'Built a Redis observability system across 15+ services, exporting sampled metrics to Cloud Monitoring and BigQuery to visualize latency, throughput, and usage.',
+      'Enhanced backend APIs with product-specific features, instance-based caching, and Rust migration.',
+      'Resolved production issues across Python and Rust services, including API failures, serialization bugs, database issues, and asynchronous execution errors.'
+    ],
+    technologies: ['Python', 'Rust', 'Flask', 'webapp2', 'Redis', 'GCP', 'Cloud Monitoring', 'BigQuery']
+  }
+];
 
 function App() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: ''
-  });
+  const [copyStatus, setCopyStatus] = useState<'idle' | 'copying' | 'copied' | 'error'>('idle');
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    window.location.href = `mailto:devajin12@gmail.com?subject=Portfolio Contact from ${formData.name}&body=${formData.message}`;
+  const handleCopyEmail = async () => {
+    setCopyStatus('copying');
+    try {
+      await navigator.clipboard.writeText(contactEmail);
+      setCopyStatus('copied');
+    } catch {
+      setCopyStatus('error');
+    }
   };
 
-  const skills = {
-    'Data Structures & Algorithms': [
-      'Array & String Manipulation', 'Tree Traversal', 'Graph Algorithms', 'Dynamic Programming'
-    ],
-    'Frontend Development': [
-      'React.js', 'JavaScript', 'Tailwind CSS', 'HTML5/CSS3'
-    ],
-    'Backend Development': [
-      'NodeJS', 'Django', 'Django REST Framework', 'API Design', 'Authentication'
-    ],
-    'Database': [
-      'PostgreSQL', 'MongoDB', 'SQL', 'Database Design'
-    ],
-    'Additional Skills': [
-      'C', 'C++', 'Git', 'GitHub'
-    ]
-  };
+  const skills = [
+    {
+      category: 'Languages & Fundamentals',
+      icon: Brain,
+      items: ['Rust', 'Python', 'C++', 'JavaScript', 'SQL', 'Data Structures & Algorithms']
+    },
+    {
+      category: 'Backend Development',
+      icon: Code,
+      items: ['Axum, Tokio & Rust', 'Flask & webapp2', 'Django & Django REST Framework', 'Node.js & Express.js', 'REST API Design', 'API Performance Optimization']
+    },
+    {
+      category: 'Development Tools',
+      icon: Wrench,
+      items: ['Git & GitHub', 'Postman', 'Claude Code', 'Jira', 'VS Code', 'Code Review & Validation']
+    },
+    {
+      category: 'Databases & Caching',
+      icon: Database,
+      items: ['PostgreSQL', 'MongoDB', 'Redis', 'BigQuery', 'Database Optimization', 'Caching & Observability']
+    },
+    {
+      category: 'Cloud & DevOps',
+      icon: Cloud,
+      items: ['Google Cloud Platform (GCP)', 'Cloud Monitoring', 'Docker', 'Jenkins', 'Linux']
+    },
+    {
+      category: 'Frontend Development',
+      icon: Layout,
+      items: ['React.js', 'HTML5', 'CSS3', 'Tailwind CSS', 'Socket.io']
+    }
+  ];
 
   const projects = [
     {
@@ -76,7 +126,7 @@ function App() {
               <p className="text-2xl mb-8 text-purple-200">Full Stack Developer</p>
               <div className="flex items-center space-x-4 mb-8 text-purple-200 hover:text-white transition-colors">
                 <Mail className="w-6 h-6" />
-                <span>avm121104@gmail.com</span>
+                <span>{contactEmail}</span>
               </div>
               <div className="flex items-center space-x-4 text-purple-200 hover:text-white transition-colors">
                 <Phone className="w-6 h-6" />
@@ -90,9 +140,9 @@ function App() {
                   <Linkedin className="w-8 h-8" />
                 </a>
               </div>
-              <div className="flex space-x-6 mt-10">
+              <div className="flex flex-wrap gap-4 mt-10">
                 <a
-                  href="https://drive.google.com/file/d/1dhjr8GEGr4cCJtiwhsywlCbDYqd7enFv/view?usp=drive_link"
+                  href={resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white rounded-md transition-all duration-300 hover:scale-105 hover:shadow-lg"
@@ -101,8 +151,8 @@ function App() {
                   View Resume
                 </a>
                 <a
-                  href="https://drive.google.com/uc?export=download&id=1dhjr8GEGr4cCJtiwhsywlCbDYqd7enFv"
-                  download
+                  href={resumeUrl}
+                  download="Resume_Ajinkya_Muley.pdf"
                   className="inline-flex items-center px-6 py-3 bg-transparent border-2 border-purple-400 hover:border-purple-300 text-purple-200 hover:text-white rounded-md transition-all duration-300 hover:scale-105 hover:shadow-lg"
                 >
                   <FileText className="w-5 h-5 mr-2" />
@@ -113,12 +163,53 @@ function App() {
             <div className="md:w-1/2">
               <div className="transform transition-transform duration-500 hover:scale-105">
                 <img
-                  src={prof_image}
-                  alt="Profile"
-                  className="rounded-full w-72 h-72 object-cover mx-auto border-4 border-purple-300 shadow-xl hover:border-purple-200 transition-colors duration-300"
+                  src={profilePhoto}
+                  alt="Ajinkya Muley"
+                  className="rounded-full w-72 h-72 object-cover object-[50%_45%] mx-auto border-4 border-purple-300 shadow-xl hover:border-purple-200 transition-colors duration-300"
                 />
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Experience Section */}
+      <section className="py-24 bg-gray-900" id="experience" aria-labelledby="experience-heading">
+        <div className="container mx-auto px-8">
+          <h2 id="experience-heading" className="text-4xl font-bold text-center mb-16 text-purple-200">Experience</h2>
+          <div className="max-w-4xl mx-auto space-y-8">
+            {experiences.map((experience) => (
+              <article
+                key={`${experience.company}-${experience.role}`}
+                className="bg-gray-800 rounded-lg p-6 md:p-8 shadow-xl border border-purple-900"
+              >
+                <div className="flex flex-col md:flex-row md:justify-between gap-4 mb-6">
+                  <div>
+                    <div className="flex items-start gap-3 mb-2">
+                      <Briefcase className="w-6 h-6 shrink-0 text-purple-400 mt-1" aria-hidden="true" />
+                      <h3 className="text-2xl font-semibold text-purple-200">{experience.role}</h3>
+                    </div>
+                    <p className="text-lg text-gray-200">{experience.company}</p>
+                  </div>
+                  <div className="md:text-right text-gray-300 shrink-0">
+                    <p>{experience.period}</p>
+                    <p className="text-purple-300 mt-1">{experience.location}</p>
+                  </div>
+                </div>
+                <ul className="list-disc pl-5 space-y-3 text-gray-300 leading-relaxed marker:text-purple-400">
+                  {experience.highlights.map((highlight) => (
+                    <li key={highlight}>{highlight}</li>
+                  ))}
+                </ul>
+                <ul aria-label="Technologies used" className="flex flex-wrap gap-3 mt-6">
+                  {experience.technologies.map((technology) => (
+                    <li key={technology} className="px-4 py-1 bg-purple-900 text-purple-200 rounded-full text-sm">
+                      {technology}
+                    </li>
+                  ))}
+                </ul>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -128,25 +219,19 @@ function App() {
         <div className="container mx-auto px-8">
           <h2 className="text-4xl font-bold text-center mb-16 text-purple-200">Skills</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
-            {Object.entries(skills).map(([category, skillList]) => (
+            {skills.map(({ category, icon: Icon, items: skillList }) => (
               <div
                 key={category}
                 className="bg-gray-900 rounded-lg p-8 shadow-xl border border-purple-900 transition-all duration-300 hover:shadow-2xl hover:scale-105 hover:border-purple-700"
               >
                 <div className="flex items-center mb-6">
-                  {category.includes('Data') ? (
-                    <Brain className="w-7 h-7 text-purple-400 mr-3" />
-                  ) : category.includes('Database') ? (
-                    <Database className="w-7 h-7 text-purple-400 mr-3" />
-                  ) : (
-                    <Code className="w-7 h-7 text-purple-400 mr-3" />
-                  )}
+                  <Icon className="w-7 h-7 shrink-0 text-purple-400 mr-3" aria-hidden="true" />
                   <h3 className="text-2xl font-semibold text-purple-200">{category}</h3>
                 </div>
                 <ul className="space-y-3">
                   {skillList.map((skill) => (
                     <li key={skill} className="flex items-center text-gray-300 hover:text-purple-200 transition-colors duration-200">
-                      <span className="w-2 h-2 bg-purple-400 rounded-full mr-3"></span>
+                      <span className="w-2 h-2 shrink-0 bg-purple-400 rounded-full mr-3" aria-hidden="true"></span>
                       {skill}
                     </li>
                   ))}
@@ -190,56 +275,42 @@ function App() {
       {/* Contact Section */}
       <section className="py-24 bg-gray-800" id="contact">
         <div className="container mx-auto px-8">
-          <h2 className="text-4xl font-bold text-center mb-16 text-purple-200">Contact Me</h2>
-          <div className="max-w-xl mx-auto">
-            <form onSubmit={handleSubmit} className="space-y-8">
-              <div>
-                <label htmlFor="name" className="block text-lg font-medium text-purple-200 mb-2">
-                  Name
-                </label>
-                <input
-                  type="text"
-                  id="name"
-                  required
-                  className="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-white shadow-sm focus:border-purple-500 focus:ring-purple-500 transition-all duration-300 p-3"
-                  value={formData.name}
-                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                />
-              </div>
-              <div>
-                <label htmlFor="email" className="block text-lg font-medium text-purple-200 mb-2">
-                  Email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  required
-                  className="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-white shadow-sm focus:border-purple-500 focus:ring-purple-500 transition-all duration-300 p-3"
-                  value={formData.email}
-                  onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                />
-              </div>
-              <div>
-                <label htmlFor="message" className="block text-lg font-medium text-purple-200 mb-2">
-                  Message
-                </label>
-                <textarea
-                  id="message"
-                  rows={4}
-                  required
-                  className="mt-1 block w-full rounded-md bg-gray-700 border-gray-600 text-white shadow-sm focus:border-purple-500 focus:ring-purple-500 transition-all duration-300 p-3"
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                ></textarea>
-              </div>
+          <h2 className="text-4xl font-bold text-center mb-6 text-purple-200">Contact Me</h2>
+          <p className="text-center text-gray-300 mb-12">Reach me by email or connect with me on LinkedIn.</p>
+          <div className="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="bg-gray-900 rounded-lg p-6 md:p-8 border border-purple-900 shadow-xl">
+              <Mail className="w-8 h-8 text-purple-400 mb-4" aria-hidden="true" />
+              <h3 className="text-2xl font-semibold text-purple-200 mb-3">Email</h3>
+              <a href={`mailto:${contactEmail}`} className="block text-gray-200 break-all select-text underline hover:text-purple-200 mb-6">
+                {contactEmail}
+              </a>
               <button
-                type="submit"
-                className="w-full flex items-center justify-center px-6 py-3 border border-transparent rounded-md shadow-sm text-lg font-medium text-white bg-purple-600 hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-purple-500 transition-all duration-300 hover:scale-105"
+                type="button"
+                onClick={handleCopyEmail}
+                disabled={copyStatus === 'copying'}
+                className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md text-white bg-purple-600 hover:bg-purple-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300 disabled:opacity-60 transition-colors"
               >
-                <Send className="w-5 h-5 mr-2" />
-                Send Message
+                <Copy className="w-5 h-5" aria-hidden="true" />
+                {copyStatus === 'copying' ? 'Copying…' : 'Copy Email'}
               </button>
-            </form>
+              <p role="status" className="text-sm text-purple-200 mt-3">
+                {copyStatus === 'copied' && 'Email copied to clipboard.'}
+                {copyStatus === 'error' && 'Could not copy automatically. Select and copy the email address above.'}
+              </p>
+            </div>
+            <div className="bg-gray-900 rounded-lg p-6 md:p-8 border border-purple-900 shadow-xl">
+              <Linkedin className="w-8 h-8 text-purple-400 mb-4" aria-hidden="true" />
+              <h3 className="text-2xl font-semibold text-purple-200 mb-3">LinkedIn</h3>
+              <p className="text-gray-300 mb-6">Connect with me professionally.</p>
+              <a
+                href="https://www.linkedin.com/in/ajinkya-muley-6bb205272/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center px-6 py-3 rounded-md border border-purple-400 text-purple-200 hover:bg-purple-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-purple-300 transition-colors"
+              >
+                View LinkedIn
+              </a>
+            </div>
           </div>
         </div>
       </section>
